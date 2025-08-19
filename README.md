@@ -70,10 +70,12 @@ A collection of tools developed in **Rust** during my time at Klarna, designed t
 **Solution**: A Rust tool that automates connector migration. It offers three options: create connectors (by region and name), download Stocard’s Lambda ZIP files from AWS, generate TypeScript scaffolding (15-20 files per connector), extract Lambda contents, install dependencies, and recover secrets to a text file for easy upload to Klarna’s AWS.
 
 **Demo (Click to open youtube video)**:
-[![Connector Migration Demo 1](images/youtube/create.png)](https://www.youtube.com/watch?v=GBZYEEn-fX8)
+[![Connector Migration Demo 1](images/youtube/create.png)](https://www.youtube.com/watch?v=arRJON_pmgE)
 
+**Demo (Click to open youtube video)**:
 [![Connector Migration Demo 2](images/youtube/update.png)](https://www.youtube.com/watch?v=0O-O78RLQLk)
 
+**Demo (Click to open youtube video)**:
 [![Connector Migration Demo 3](images/youtube/krn.png)](https://www.youtube.com/watch?v=GBZYEEn-fX8)
 
 **Key Features**:

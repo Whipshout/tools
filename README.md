@@ -14,7 +14,6 @@ A collection of tools developed in **Rust** during my time at Klarna, designed t
 - [AWS Lambda Update Tool](#aws-lambda-update-tool)
 - [Offers Tool](#offers-tool)
 - [Contact](#contact)
-- [Contact](#contact)
 
 ---
 

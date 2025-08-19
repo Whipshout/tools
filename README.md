@@ -10,6 +10,10 @@ A collection of tools developed in **Rust** during my time at Klarna, designed t
 - [Connectors Migration Tool](#connectors-migration-tool)
 - [Content Management Tool](#content-management-tool)
 - [Grond Management Tool](#grond-management-tool)
+- [GDPR Compliance Tool](#gdpr-compliance-tool)
+- [AWS Lambda Update Tool](#aws-lambda-update-tool)
+- [Offers Tool](#offers-tool)
+- [Contact](#contact)
 - [Contact](#contact)
 
 ---
@@ -114,6 +118,45 @@ A collection of tools developed in **Rust** during my time at Klarna, designed t
 - Interactive menu for command navigation and selection.
 - Automatically constructs and copies commands to the clipboard.
 - Generates secure passwords and hashes following Klarna’s policy.
+
+---
+
+## GDPR Compliance Tool
+
+**Problem**: Users could request deletion of their data from Klarna’s systems, which was managed via CSVs sent by email containing user IDs. The process used Kafka directly, but our services lacked Kafka integration, requiring a fast solution.
+
+**Solution**: A Rust tool that selects a CSV file from a specified folder, reads its name to determine the region, constructs the KRN (Klarna Resource Name) using the user ID and region, and calls the data deletion endpoint for each ID in the CSV. It handles errors, tracks deletion counts, and provides a summary in the terminal upon completion.
+
+**Key Features**:
+- Automatically processes CSVs to extract user IDs and regions.
+- Constructs KRNs and calls the deletion endpoint for each ID.
+- Error handling and summary reporting in the terminal.
+
+---
+
+## AWS Lambda Update Tool
+
+**Problem**: Over 600 security violations were reported due to outdated Node.js versions in the AWS Lambda functions for Klarna’s connectors. Manual updates were slow, requiring changes to each Lambda individually.
+
+**Solution**: A Rust tool that iterates through all Lambda functions, updates the runtime to the appropriate Node.js version, and updates associated layers (e.g., Datadog) to compatible versions, ensuring continued functionality.
+
+**Key Features**:
+- Automates runtime updates for all Lambda functions.
+- Updates associated layers to maintain compatibility.
+- Significantly reduces manual update time.
+
+---
+
+## Offers Tool
+
+**Problem**: Activating or deleting scraped offers in Stocard’s portal was a manual process requiring three clicks per offer with significant loading times, making it inefficient for brands with over 500 offers.
+
+**Solution**: A Rust CLI tool that connects to Stocard’s bastion and sends requests to the offers service to activate or delete offers by group-id, drastically reducing processing time. Additionally, a desktop application built with Rust and Tauri was created for Stocard’s sales team, featuring persistent username storage, auto-login, and two tabs for activating or deleting offers via group-id, with a confirmation popup for safety.
+
+**Key Features**:
+- CLI tool for batch activation/deletion of offers via Stocard’s bastion.
+- Tauri-based desktop app with user-friendly interface for sales team.
+- Confirmation popups to prevent accidental operations.
 
 ---
 
